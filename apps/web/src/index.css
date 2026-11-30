@@ -1,0 +1,129 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1c2230;
+  --muted: #5d6677;
+  --line: #dfe3ea;
+  --primary: #3355cc;
+  --ok: #1f8a4c;
+  --warn: #d48806;
+  --fail: #d64545;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'D2Coding', monospace;
+  --radius: 12px;
+  --gap: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding-bottom: 96px; background: var(--bg); word-break: keep-all; overflow-wrap: anywhere; }
+
+.site-header { background: var(--card); border-bottom: 1px solid var(--line); padding: var(--gap); }
+.site-header .inner, .app { max-width: 760px; margin: 0 auto; }
+.site-header h1 { margin: 0; font-size: 1.35rem; }
+.site-header p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.app { padding: var(--gap); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px var(--gap); margin-bottom: var(--gap); }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.hint { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; }
+.lang-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.lang-list li { font-family: var(--mono); text-align: center; padding: 12px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+@media (max-width: 480px) { .lang-list { grid-template-columns: repeat(2, 1fr); } }
+
+/* ── 화면 아래 연결 상태 줄 (deploy-lab 제공) ── */
+.status {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px;
+  padding: 10px 16px; font-size: 0.85rem;
+  background: #1d2330; color: #e9ecf2;
+}
+.status code { font-size: 0.8rem; color: #b9d1ff; overflow-wrap: anywhere; }
+.status .item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.recheck { padding: 4px 10px; font-size: 0.8rem; margin-left: auto; border: 0; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #8a93a5; }
+.dot.ok { background: var(--ok); }
+.dot.checking, .dot.waiting { background: #8a93a5; }
+.dot.waking { background: var(--warn); }
+.dot.fail { background: var(--fail); }
+
+/* ── 001 게임 화면 ── */
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type="text"] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); }
+input:focus, button:focus-visible, .code-box:focus { outline: 3px solid rgba(51, 85, 204, 0.35); outline-offset: 2px; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.mt16 { margin-top: 16px; }
+.lang-choice { margin: 0; font-weight: 400; }
+.lang-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lang-choice span { display: block; font-family: var(--mono); text-align: center; padding: 12px 6px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer; }
+.lang-choice input:checked + span { border-color: var(--primary); background: #eef2ff; color: var(--primary); font-weight: 700; }
+.lang-choice input:focus-visible + span { outline: 3px solid rgba(51, 85, 204, 0.35); }
+button { font: inherit; cursor: pointer; border-radius: 8px; padding: 10px 16px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+button:disabled { opacity: 0.6; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.error { color: var(--fail); font-size: 0.9rem; margin: 8px 0 0; min-height: 1.4em; }
+.empty { color: var(--muted); margin: 0; }
+
+.typing-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.typing-head h2 { margin: 0; }
+.live { display: flex; gap: 14px; font-size: 0.9rem; color: var(--muted); }
+.live b { color: var(--text); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0 12px; }
+.bar span { display: block; height: 100%; background: var(--primary); transition: width .1s; }
+.code-box { position: relative; background: #1e2230; border-radius: 10px; padding: 16px; cursor: text; transition: box-shadow .1s; }
+.code-box.flash { box-shadow: 0 0 0 3px var(--fail); }
+.code { margin: 0; font-family: var(--mono); font-size: 1.05rem; line-height: 1.7; white-space: pre; overflow-x: auto; color: #8b93a7; }
+.code .done { color: #7ee2a8; }
+.code .cur { background: #ffd866; color: #1e2230; border-radius: 2px; }
+.code .todo { color: #c9cfdd; }
+.focus-hint { position: absolute; right: 12px; bottom: 8px; margin: 0; font-size: 0.75rem; color: #8b93a7; }
+.code-box:focus .focus-hint { display: none; }
+.ime-warn { color: var(--warn); font-weight: 600; min-height: 1.4em; margin: 8px 0 0; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stat { background: var(--bg); border-radius: 10px; padding: 10px; font-size: 0.82rem; color: var(--muted); }
+.stat b { display: block; font-size: 1.4rem; color: var(--text); }
+h3 { margin: 0 0 8px; font-size: 1rem; }
+.symbol-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.symbol-list li { display: flex; gap: 8px; align-items: center; background: #fdecea; color: var(--fail); border-radius: 8px; padding: 6px 10px; }
+.symbol-list code { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; }
+@media (max-width: 560px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } .code { font-size: 0.9rem; } }
+
+/* ── 002 저장·랭킹 ── */
+.save-state { margin-top: 12px; }
+.saved { margin: 0; color: var(--ok); font-weight: 600; }
+.saved b { color: var(--text); }
+.badge { display: inline-block; margin-left: 8px; background: #fff4e0; color: #a86500; border-radius: 99px; padding: 0 10px; font-size: 0.85rem; }
+.save-error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.save-error .error { margin: 0; }
+.ranking { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.ranking th, .ranking td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.ranking th { color: var(--muted); font-weight: 600; font-size: 0.82rem; }
+.ranking tr.me td { background: #eef2ff; font-weight: 700; }
+
+/* ── 003 내 기록 ── */
+.tabs { display: flex; gap: 6px; margin-top: 10px; }
+.tabs button { padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; }
+.tabs button[aria-current="page"] { background: var(--text); border-color: var(--text); color: #fff; font-weight: 600; }
+.m0 { margin: 0; }
+.muted { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.trend { background: #eef2ff; border-radius: 10px; padding: 12px 14px; }
+.trend p { margin: 0; }
+.delta { display: inline-block; margin-left: 8px; font-weight: 700; }
+.delta.down { color: var(--ok); }
+.delta.up { color: var(--fail); }
+.sym-rank { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.sym-rank li { display: grid; grid-template-columns: 2.2rem 1fr 3.6rem 5.5rem; align-items: center; gap: 10px; }
+.sym-rank code { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; text-align: center; background: #fdecea; color: var(--fail); border-radius: 6px; padding: 2px 0; }
+.sym-bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.sym-bar span { display: block; height: 100%; background: var(--fail); }
+.sym-rate { text-align: right; font-variant-numeric: tabular-nums; }
+.sym-rank small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.score-cell { position: relative; display: block; padding-left: 4px; }
+.score-bar { position: absolute; left: 0; top: 50%; height: 70%; transform: translateY(-50%); background: #dbe3ff; border-radius: 4px; z-index: 0; }
+.score-cell { z-index: 0; }
+.plays td { position: relative; }
+@media (max-width: 480px) { .sym-rank li { grid-template-columns: 2rem 1fr 3.2rem; } .sym-rank small { display: none; } }
+.score-num { position: relative; z-index: 1; font-weight: 600; }
