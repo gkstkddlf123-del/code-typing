@@ -12,3 +12,14 @@
 
 - `npm test` — 시험 (코드 조각 규칙 등)
 - `npm run db:migrate` / `db:check` / `db:migrate:cloud`(`.env.cloud.local` 사용)
+
+## Neon (배포 DB)
+
+`npx neon@latest deploy`(또는 `neon env pull`)가 루트 `.env.local`에 `DATABASE_URL`(풀링)과 `DATABASE_URL_UNPOOLED`(직접)를 넣는다. 이 파일은 Git에 올라가지 않는다(`.env.*`).
+
+- `npm run db:migrate:neon` — Neon에 마이그레이션 (직접 연결 `DATABASE_URL_UNPOOLED` 사용)
+- `npm run db:check:neon` — Neon 표·코드 조각 수 확인
+- `npm run start:neon` — 내 컴퓨터에서 Neon을 쓰는 서버를 3001번으로 실행 (로컬 Docker 서버 3000과 겹치지 않게)
+- `node verify-api.js <서버 주소>` — 서버→DB 끝까지 확인 (기록 1개를 실제로 추가)
+
+드라이버는 `pg`(node-postgres) 풀을 그대로 쓴다. Render는 계속 켜져 있는 Node 서버라 연결을 재사용하는 풀이 맞다(Neon 안내: 웹 앱은 풀링 연결, 마이그레이션은 직접 연결).

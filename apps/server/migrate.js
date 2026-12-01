@@ -1,11 +1,14 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { makePool, dbInfo, dbError } from './db.js'
-const pool = makePool()
+// 마이그레이션은 Neon의 직접(비풀링) 연결을 쓴다: neon env pull이 DATABASE_URL_UNPOOLED로 넣어 준다.
+// 없으면(로컬 Docker, Render에 하나만 넣은 경우) DATABASE_URL을 쓴다.
+const MIGRATE_URL = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL
+const pool = makePool(MIGRATE_URL)
 if (!pool) { console.error('DATABASE_URL이 없거나 형식이 틀렸습니다'); process.exit(1) }
 let client
 try {
-  console.log('마이그레이션 대상:', dbInfo().location, dbInfo().host)
+  console.log('마이그레이션 대상:', dbInfo(MIGRATE_URL).location, dbInfo(MIGRATE_URL).host, process.env.DATABASE_URL_UNPOOLED ? '(직접 연결)' : '')
   client = await pool.connect()
   await client.query('BEGIN')
   await client.query('SELECT pg_advisory_xact_lock(12613001)')

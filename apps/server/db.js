@@ -5,7 +5,7 @@ export function dbInfo(url = process.env.DATABASE_URL) {
     const u = new URL(url)
     if (!['postgres:', 'postgresql:'].includes(u.protocol)) throw Error()
     const local = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(u.hostname)
-    return { location: local ? '내 컴퓨터 (Docker)' : u.hostname.endsWith('.neon.tech') ? 'Neon' : '외부 DB', host: u.hostname, local }
+    return { location: local ? '내 컴퓨터 (Docker)' : /(^|\.)neon\.(tech|build)$/.test(u.hostname) ? 'Neon' : '외부 DB', host: u.hostname, local }
   } catch { return { location: '주소 형식 오류', host: null, local: false } }
 }
 export function makePool(url = process.env.DATABASE_URL) {

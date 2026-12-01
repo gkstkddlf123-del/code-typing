@@ -3,7 +3,7 @@
 ## 식별자와 상태
 
 - 스펙 ID: 004-deploy
-- 상태: 초안
+- 상태: 검토 중 — 배포 완료, AC-1·2 확인
 
 ## 근거 자료
 
@@ -32,6 +32,24 @@
 - [ ] AC-5: 15분 이상 쉰 뒤 접속하면 상태 줄에 "서버 깨우는 중"이 보이고 1분 안팎에 정상.
 - [ ] AC-6: 빌드 결과에 DB 접속 문자열이 없다.
 
+## 진행 기록
+
+- 2026-11-30 GitHub `gkstkddlf123-del/code-typing`에 첫 push (000~003)
+- 2026-12-01 Neon 프로젝트(`long-water-75249717`)에 `neon init` — `neon.ts`, 루트 `package.json`에 `@neon/config`·`@neon/env`, `.gitignore`에 `.neon` 추가. AI 작업 환경은 Neon API에 접속할 수 없어(egress 차단) `neon login`·`neon deploy`는 본인 맥에서 실행해야 함
+- 연결 방식 결정 (Neon 안내 기준): 서버는 계속 켜져 있는 Node(Render) → 기존 `pg` 풀 + 풀링 연결 `DATABASE_URL`. 마이그레이션은 직접 연결 `DATABASE_URL_UNPOOLED`를 우선 사용하도록 `migrate.js` 수정
+- 추가 명령: `db:migrate:neon`, `db:check:neon`, `start:neon`(3001), `verify-api.js`
+
+- 2026-12-01 Render 배포 `https://code-typing-api.onrender.com` (Root `apps/server`, `npm ci`, `npm run start:cloud`, Singapore, Free, 환경변수 `DATABASE_URL`(Neon 풀링)·`ALLOWED_ORIGIN`(임시 `http://localhost:5173`))
+- 2026-12-01 Vercel 배포 `https://code-typing-puce.vercel.app` (Root `apps/web`, Vite, `VITE_API_URL=https://code-typing-api.onrender.com`). Render `ALLOWED_ORIGIN`을 `https://code-typing-puce.vercel.app,http://localhost:5173`으로 변경
+- 주의: 설정 화면 캡처에 DB 비밀번호 앞부분이 보였음 → 2026-12-01 Neon `neondb_owner` 비밀번호 재설정, Render `DATABASE_URL` 교체 완료 (본인)
+
 ## 결과
 
-미검증
+| 기준 | 결과 | 근거 |
+| --- | --- | --- |
+| AC-1 | **통과** (2026-12-01, 본인 브라우저) | `/health` → `ok:true`, `release:"003-my-records"`, `commit:"50ea6b5e…"` / `/db-check` → `location:"Neon"`, `host:"ep-restless-mud-…-pooler….neon.tech"`, `schemaReady:true` |
+| AC-2 | **통과** (2026-12-01, 본인) | Vercel `https://code-typing-puce.vercel.app`에서 한 판 진행·저장·랭킹 "잘 된다" |
+| AC-3~5 | 미검증 | 휴대폰 확인(AC-3), CORS 헤더(AC-4), 15분 뒤 깨우기(AC-5) |
+| AC-6 | 미검증 | Vercel 빌드 후 |
+
+AI 작업 환경은 `onrender.com` 접속이 막혀(403) 배포 서버를 직접 호출하지 못했다. 본인이 브라우저로 연 응답을 근거로 기록함.

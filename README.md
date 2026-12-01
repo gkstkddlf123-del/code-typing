@@ -3,7 +3,7 @@
 괄호·중괄호·세미콜론을 자주 틀려 실습 시간에 코드를 다 못 치는 대학생을 위해, 실제 수업 수준의 코드(Python·C·Java·JavaScript)를 따라 치며 연습하고, 자주 틀리는 기호를 숫자로 보여 주는 게임.
 
 - 기획: [PRD](context/inputs/prd.md) · 스펙: [context/features/](context/features/) · 목록: [new-feature-list](context/new-feature-list.md)
-- 배포 URL: `[배포 후 기록]`
+- 배포 URL: **https://code-typing-puce.vercel.app** (서버 https://code-typing-api.onrender.com, DB Neon)
 
 ## 구조
 
