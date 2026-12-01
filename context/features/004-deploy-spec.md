@@ -3,7 +3,7 @@
 ## 식별자와 상태
 
 - 스펙 ID: 004-deploy
-- 상태: 검토 중 — 배포 완료, AC-1~3 확인
+- 상태: 검토 중 — 배포 완료, AC-1~4 확인
 
 ## 근거 자료
 
@@ -50,7 +50,8 @@
 | AC-1 | **통과** (2026-12-01, 본인 브라우저) | `/health` → `ok:true`, `release:"003-my-records"`, `commit:"50ea6b5e…"` / `/db-check` → `location:"Neon"`, `host:"ep-restless-mud-…-pooler….neon.tech"`, `schemaReady:true` |
 | AC-2 | **통과** (2026-12-01, 본인) | Vercel `https://code-typing-puce.vercel.app`에서 한 판 진행·저장·랭킹 "잘 된다" |
 | AC-3 | **통과** (2026-12-01, 본인 휴대폰) | 같은 주소에서 랭킹이 보임 |
-| AC-4·5 | 미검증 | CORS 헤더(AC-4), 15분 뒤 깨우기(AC-5) |
+| AC-4 | **통과** (2026-12-01, 본인 맥 curl) | `Origin: https://example.com` → `access-control-allow-origin` 없음 / `Origin: https://code-typing-puce.vercel.app` → `access-control-allow-origin: https://code-typing-puce.vercel.app` |
+| AC-5 | 미검증 | 15분 뒤 깨우기 |
 | AC-6 | 미검증 | Vercel 빌드 후 |
 
 AI 작업 환경은 `onrender.com` 접속이 막혀(403) 배포 서버를 직접 호출하지 못했다. 본인이 브라우저로 연 응답을 근거로 기록함.
